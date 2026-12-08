@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="darkreader-lock">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>用我的真题练 · 四六级考前练习</title>
+  <link rel="icon" href="./icon.svg">
+  <link rel="stylesheet" href="./site.css">
+  <script src="./word-data.js" defer></script>
+  <script src="./matching.js" defer></script>
+  <script src="./practice.js" defer></script>
+</head>
+<body>
+<div class="night">
+  <div class="wrap">
+    <div class="topbar">
+      <a class="brand" href="./index.html"><img src="./icon.svg" alt="">闲鱼纪游 · 四六级考前练习</a>
+      <nav aria-label="返回首页" class="back"><a href="./index.html">← 返回首页</a></nav>
+    </div>
+    <header class="subhero">
+      <h1>用我的真题练</h1>
+      <p class="lede">把手边的长篇匹配文章和想练的陈述贴进来。页面只在当前浏览器处理文字，刷新或离开后清除。</p>
+      <ol class="flow" aria-label="用法"><li>左边贴文章</li><li>右边贴陈述</li><li>点「找相同词」</li><li>回原文核对</li></ol>
+    </header>
+  </div>
+</div>
+<main class="page">
+  <noscript><p>启用 JavaScript 后可在此页面练习。也可<a href="./index.html#paper-practice">用纸质试卷练</a>。</p></noscript>
+  <div id="practice" hidden>
+    <div class="workbench">
+    <section class="card input-card" aria-labelledby="article-label">
+      <div id="article-input">
+        <label class="field-label" id="article-label" for="article">贴文章</label>
+        <p class="hint" id="article-help">段标放在行首，可用 A、(A) 或 [A]。只贴分段正文，核对识别出的字母是否完整。</p>
+        <textarea id="article" aria-describedby="article-help paragraph-preview" rows="6" lang="en" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" translate="no" placeholder="(A) 贴第一段正文&#10;(B) 贴第二段正文"></textarea>
+      </div>
+      <details id="manual" class="manual">
+        <summary>逐段粘贴</summary>
+        <p class="hint">把各段正文分别贴入对应字母的框里。</p>
+        <div id="manual-fields"></div>
+        <div class="actions manual-actions">
+          <button type="button" class="button secondary" id="add-paragraph">添加下一段</button>
+          <button type="button" class="button secondary" id="remove-paragraph">移除末段</button>
+        </div>
+      </details>
+      <p id="paragraph-preview" class="preview" aria-live="polite"></p>
+    </section>
+    <div>
+    <section class="card input-card" aria-labelledby="statements-label">
+      <label class="field-label" id="statements-label" for="statements">贴陈述（一行一条）</label>
+      <p class="hint" id="statements-help">检查换行。可以保留题号，例如 <span lang="en">37.</span> 或 <span lang="en">(37)</span>。</p>
+      <textarea id="statements" aria-describedby="statements-help" rows="4" lang="en" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" translate="no"></textarea>
+      <label class="number-option"><input type="checkbox" id="bare-numbers" autocomplete="off"> 把行首单独的数字当作题号（如「37 陈述」）</label>
+    </section>
+    <div class="actions run-bar">
+      <button type="button" class="button" id="score">找相同词</button>
+      <button type="button" class="button secondary" id="clear">清空</button>
+    </div>
+    <p id="feedback" class="preview error" role="alert" hidden></p>
+    </div>
+    </div>
+    <section class="section" id="results" aria-labelledby="result-title" hidden>
+      <h2 id="result-title" tabindex="-1">词面线索</h2>
+      <p class="hint">横条表示每段与陈述相同的词数。同一张卡里的满格对应这条陈述的全部不同词。</p>
+      <div id="result-cards"></div>
+    </section>
+  </div>
+  <section class="card aside-note" id="reuse" aria-labelledby="reuse-title">
+    <h2 id="reuse-title">回原文核对</h2>
+    <p>一个词只计一次。同一段可以对应多道题，或一题也不对应。词面最高的段落需要再核对意思。只供考前练习，请遵守考场规定。</p>
+    <p>手边是纸质或图片版？<a href="./index.html#paper-practice">看手工操作步骤</a>。</p>
+  </section>
+</main>
+</body>
+</html>
